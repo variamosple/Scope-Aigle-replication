@@ -52,14 +52,3 @@ The checker demonstrates selected identifier/link predicates for R1–R8 and an 
 
 This package has **no technical integration with VariaMos**. It neither launches VariaMos nor tests its native rules, chatbot, synchronization, or solver infrastructure. Its outcomes concern this standalone checker and its constructed input.
 
-## Snapshot integrity
-
-The following SHA-256 values identify the five distributed files. After a run on another interpreter, `scope_results.json` may differ in its `python` metadata field. Compare parsed results with that field treated separately; the findings and scenario decisions should remain the same. Preserve the input and checker bytes when checking their recorded hashes.
-
-| File | SHA-256 |
-| --- | --- |
-| `scope_fixture.json` | `a3a539d4294767f5ddc9d0f5d7f72966f7ce7fb0fa44e66c3671121af89c4426` |
-| `scope_check.py` | `40a0fcd9ed285e72ebd6fea31cd46a951533a549eab75dce28b43dccb232e67a` |
-| `scope_results.json` | `ed37861891761c4b71a7d3520df86fcb418a876238591b4f20e7f5ec0d782dd9` |
-| `scenario_results.json` | `6e48d2f05cbbe1f9c7105f4f61ee3f08088ea50e6ade051332a79b62d07225ed` |
-| `use_misuse_records.json` | `6b3ce879d4bf4111d4204d776c5d4877bec974f6a15210e6fa82127702ba9009` |
