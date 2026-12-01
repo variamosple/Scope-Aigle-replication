@@ -1,0 +1,170 @@
+{
+  "design": "Constructed analytical demonstration with eight individually seeded R1-R8 defects and an additional boundary-conflict probe B1.",
+  "not_claimed": [
+    "VariaMos execution",
+    "industrial deployment",
+    "AI-model performance",
+    "statistical effectiveness",
+    "semantic correctness"
+  ],
+  "baseline_counts": {
+    "stakeholders": 4,
+    "needs": 4,
+    "goals": 4,
+    "products": 2,
+    "softgoals": 2,
+    "use_cases": 5,
+    "misuse_cases": 1,
+    "constraints": 2,
+    "exclusions": 1,
+    "glossary": 3,
+    "goal_rationale": 4,
+    "deferred_capabilities": 1,
+    "excluded_products": 1,
+    "deferred_products": 1,
+    "portfolio_decisions": 4
+  },
+  "runs": [
+    {
+      "case": "baseline",
+      "expected_rules": [],
+      "findings": [],
+      "expectation_met": true
+    },
+    {
+      "case": "seeded_R1",
+      "expected_rules": [
+        "R1"
+      ],
+      "findings": [
+        {
+          "rule": "R1",
+          "id": "ST-NEW",
+          "issue": "No explicit representation in an expectation or other Scope artefact"
+        }
+      ],
+      "expectation_met": true
+    },
+    {
+      "case": "seeded_R2",
+      "expected_rules": [
+        "R2"
+      ],
+      "findings": [
+        {
+          "rule": "R2",
+          "id": "P-NEW",
+          "issue": "Missing need and/or goal or use-case justification"
+        }
+      ],
+      "expectation_met": true
+    },
+    {
+      "case": "seeded_R3",
+      "expected_rules": [
+        "R3"
+      ],
+      "findings": [
+        {
+          "rule": "R3",
+          "id": "G-NEW",
+          "issue": "No downstream product, use case, or requirement link"
+        }
+      ],
+      "expectation_met": true
+    },
+    {
+      "case": "seeded_R4",
+      "expected_rules": [
+        "R4"
+      ],
+      "findings": [
+        {
+          "rule": "R4",
+          "id": "SG-NEW",
+          "issue": "No quality constraint, misuse case, or mitigation link"
+        }
+      ],
+      "expectation_met": true
+    },
+    {
+      "case": "seeded_R5",
+      "expected_rules": [
+        "R5"
+      ],
+      "findings": [
+        {
+          "rule": "R5",
+          "id": "UC-NEW",
+          "issue": "No goal, expectation, or product-need rationale"
+        }
+      ],
+      "expectation_met": true
+    },
+    {
+      "case": "seeded_R6",
+      "expected_rules": [
+        "R6"
+      ],
+      "findings": [
+        {
+          "rule": "R6",
+          "id": "M-NEW",
+          "issue": "Missing quality/security concern or mitigation/derived requirement"
+        }
+      ],
+      "expectation_met": true
+    },
+    {
+      "case": "seeded_R7",
+      "expected_rules": [
+        "R7"
+      ],
+      "findings": [
+        {
+          "rule": "R7",
+          "id": "X-NEW",
+          "issue": "Missing rationale or required motivating reference"
+        }
+      ],
+      "expectation_met": true
+    },
+    {
+      "case": "seeded_R8",
+      "expected_rules": [
+        "R8"
+      ],
+      "findings": [
+        {
+          "rule": "R8",
+          "id": "mission report",
+          "issue": "Same canonical term refers to different concepts"
+        }
+      ],
+      "expectation_met": true
+    },
+    {
+      "case": "seeded_boundary_conflict",
+      "expected_rules": [
+        "B1"
+      ],
+      "findings": [
+        {
+          "rule": "B1",
+          "id": "UC-FLIGHT",
+          "issue": "Proposed in-scope capability conflicts with explicit exclusion X-FLIGHT"
+        }
+      ],
+      "expectation_met": true
+    }
+  ],
+  "limitation_counterexample": {
+    "case": "complete_links_do_not_establish_semantic_validity",
+    "findings": [],
+    "acceptance": "withheld",
+    "reason": "Complete links do not show that the proposed edition is requested, feasible, or agreed. Domain review is still required."
+  },
+  "input_sha256": "a3a539d4294767f5ddc9d0f5d7f72966f7ce7fb0fa44e66c3671121af89c4426",
+  "checker_sha256": "40a0fcd9ed285e72ebd6fea31cd46a951533a549eab75dce28b43dccb232e67a",
+  "python": "3.12.14"
+}

@@ -1,0 +1,747 @@
+{
+  "title": "Analytical use case and misuse case records for the constructed civil Scope example",
+  "version": "1.0",
+  "epistemic_status": {
+    "kind": "constructed_analytical_design",
+    "observed_requirement": false,
+    "stakeholder_validated": false,
+    "implemented_or_executed_flow": false,
+    "interpretation": "All triggers, conditions, interaction steps, alternatives and outcomes below are proposed elaborations for the worked example. They are specifications to inspect, not reports of events that occurred."
+  },
+  "base_fixture": {
+    "filename": "scope_fixture.json",
+    "sha256": "a3a539d4294767f5ddc9d0f5d7f72966f7ce7fb0fa44e66c3671121af89c4426",
+    "modification": "unchanged"
+  },
+  "scope": "Elaboration of the five existing use cases and one existing misuse case only; no new product, capability, observed requirement or reported execution is added.",
+  "relation_policy": "links_fixture copies the existing record links exactly. Actor assignment, interaction details and analytical dependencies are separately identified as constructed elaborations; they do not silently add edges to scope_fixture.json.",
+  "checker_scope": "The existing scope_check.py checks its fixture predicates. It does not execute these interaction flows or validate their preconditions, postconditions, policy semantics, security effectiveness or stakeholder acceptance.",
+  "scenario_consistency": {
+    "S1": "No flight-control or operational-approval activity is included; P-FLIGHT remains excluded.",
+    "S2": "UC-REGISTER, UC-IMPORT and UC-ACCESS remain common to P-MAP and P-INSP; UC-MAP and UC-INSP remain edition-specific.",
+    "S3": "P-CLOUD remains deferred; report/import elaborations do not implicitly add cloud analysis.",
+    "S4": "UC-SOCIAL remains a perturbation/deferred proposal and is not added as a record.",
+    "S5": "M-DISCLOSE retains SG-PRIV and the existing UC-ACCESS/Q-ACCESS mitigation links; detailed flows clarify the intended response without claiming implemented effectiveness.",
+    "S6": "All records remain constructed and subject to review. There is no LLM invocation, provider/model result or new support rating; S6 remains partial."
+  },
+  "records": [
+    {
+      "id": "UC-REGISTER",
+      "type": "use_case",
+      "actor": {
+        "primary_id": "ST-OP",
+        "primary_role": "Civil mission operator",
+        "supporting_ids": [],
+        "assignment_basis": "ST-OP is explicitly linked to UC-REGISTER in the fixture."
+      },
+      "trigger": "The operator requests a software record for a civilian mission whose planning, execution and operational approval belong to external processes.",
+      "preconditions": [
+        "The selected software edition is P-MAP or P-INSP.",
+        "The operator can supply an external mission reference and a description; their truth is an assumption of this constructed flow, not an observed fact.",
+        "Any permission to access existing mission records is handled by the proposed UC-ACCESS policy. No authority to launch or change a flight is conferred."
+      ],
+      "main_flow": [
+        {
+          "step": 1,
+          "responsible": "ST-OP",
+          "action": "Requests creation of a mission record in the selected software edition."
+        },
+        {
+          "step": 2,
+          "responsible": "ST-OP",
+          "action": "Supplies the external mission reference, civilian reporting purpose and available source metadata. These fields are illustrative design choices."
+        },
+        {
+          "step": 3,
+          "responsible": "CTX-SW",
+          "action": "Displays a draft record, distinguishing supplied values from unknown or missing values."
+        },
+        {
+          "step": 4,
+          "responsible": "ST-OP",
+          "action": "Reviews the draft and confirms or corrects the supplied information."
+        },
+        {
+          "step": 5,
+          "responsible": "CTX-SW",
+          "action": "Assigns a software record identifier and retains the mission reference and metadata provenance."
+        },
+        {
+          "step": 6,
+          "responsible": "CTX-SW",
+          "action": "Returns the record reference for subsequent UC-IMPORT and reporting activities; sends no flight-control command."
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "A1",
+          "at_step": 2,
+          "condition": "The external mission reference or reporting purpose is missing.",
+          "response": "Keep the proposal incomplete and request clarification; do not invent a mission reference or present the record as complete.",
+          "outcome": "No completed mission record is asserted."
+        },
+        {
+          "id": "A2",
+          "at_step": 3,
+          "condition": "The supplied mission reference already identifies a record.",
+          "response": "Present the existing reference for operator review rather than silently overwriting it.",
+          "outcome": "The operator resolves the proposed duplicate before a new record is accepted."
+        },
+        {
+          "id": "A3",
+          "at_step": 4,
+          "condition": "The operator cancels.",
+          "response": "Discard the unconfirmed draft.",
+          "outcome": "Existing records remain unchanged."
+        }
+      ],
+      "postconditions": {
+        "intended_success": [
+          "A mission-record identifier is associated with the supplied mission reference and provenance.",
+          "The record can be referenced by later imports and reports."
+        ],
+        "minimum_guarantees": [
+          "An incomplete or cancelled draft is not represented as a completed record.",
+          "This use case does not certify mission accuracy, operational approval or flight readiness."
+        ]
+      },
+      "analytical_dependencies": [
+        "UC-IMPORT may subsequently associate a dataset with the record.",
+        "UC-ACCESS constrains access to records; this is an elaboration of the shared access capability, not a new fixture edge."
+      ],
+      "scenario_links": [
+        {
+          "id": "S1",
+          "role": "Makes the records/reporting boundary explicit while flight-control functions remain external."
+        },
+        {
+          "id": "S2",
+          "role": "Shared capability of both in-scope editions."
+        }
+      ],
+      "label": "Register mission metadata",
+      "epistemic_status": {
+        "kind": "constructed_analytical_design",
+        "observed_requirement": false,
+        "stakeholder_validated": false,
+        "implemented_or_executed_flow": false,
+        "interpretation": "All triggers, conditions, interaction steps, alternatives and outcomes below are proposed elaborations for the worked example. They are specifications to inspect, not reports of events that occurred."
+      },
+      "links_fixture": {
+        "goals": [
+          "G-TRACE"
+        ],
+        "needs": [
+          "N-TRACE"
+        ],
+        "products": [
+          "P-MAP",
+          "P-INSP"
+        ],
+        "stakeholders": [
+          "ST-OP"
+        ]
+      },
+      "boundary": "Civil mission-record and reporting software only. EXT-FLIGHT, physical drone/payload engineering, communications infrastructure and EXT-AUTH remain external; X-FLIGHT and excluded P-FLIGHT remain unchanged.",
+      "review_status": "Proposed analytical elaboration; domain review and implementation evaluation outstanding."
+    },
+    {
+      "id": "UC-IMPORT",
+      "type": "use_case",
+      "actor": {
+        "primary_id": "ST-OP",
+        "primary_role": "Civil mission operator",
+        "supporting_ids": [
+          "EXT-HW",
+          "EXT-NET"
+        ],
+        "assignment_basis": "The fixture has no stakeholders field on UC-IMPORT. ST-OP is assigned here as an analytical elaboration of the context interaction supplying mission metadata and imported dataset references. EXT-HW is the external data source and EXT-NET the transport service; neither is a human stakeholder."
+      },
+      "trigger": "The operator selects imagery and source metadata to associate with an existing civilian mission record.",
+      "preconditions": [
+        "A mission record exists from UC-REGISTER or an equivalent already recorded entry.",
+        "The selected edition is P-MAP or P-INSP, and the actor has the intended record access.",
+        "The proposed import provides a dataset or dataset reference and a declared input-interface schema/version; unsupported or missing declarations invoke an alternative flow."
+      ],
+      "main_flow": [
+        {
+          "step": 1,
+          "responsible": "ST-OP",
+          "action": "Selects the mission record and a source dataset or reference."
+        },
+        {
+          "step": 2,
+          "responsible": "ST-OP",
+          "action": "Supplies available source metadata and declares the input-interface schema and version."
+        },
+        {
+          "step": 3,
+          "responsible": "CTX-SW",
+          "action": "Checks whether the declared interface is represented by the selected edition; this is a proposed compatibility check, not an implemented or executed test."
+        },
+        {
+          "step": 4,
+          "responsible": "CTX-SW",
+          "action": "Displays the proposed mission-to-dataset association and any missing provenance for operator review."
+        },
+        {
+          "step": 5,
+          "responsible": "ST-OP",
+          "action": "Confirms the association or corrects the supplied metadata."
+        },
+        {
+          "step": 6,
+          "responsible": "CTX-SW",
+          "action": "Records the dataset reference, available source metadata, mission-record link and interface schema/version as contemplated by Q-INTERFACE."
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "A1",
+          "at_step": 3,
+          "condition": "The schema/version is absent or not represented by an accepted input interface.",
+          "response": "Defer the import pending an explicit interface decision; do not create an implicit adapter or assume compatibility.",
+          "outcome": "No accepted import is recorded for the unsupported interface."
+        },
+        {
+          "id": "A2",
+          "at_step": 4,
+          "condition": "Mission or dataset provenance is incomplete or inconsistent.",
+          "response": "Expose the issue to the operator and require clarification before completing the association.",
+          "outcome": "The uncertain association remains pending."
+        },
+        {
+          "id": "A3",
+          "at_step": 5,
+          "condition": "The operator cancels or data transfer does not complete.",
+          "response": "Do not mark the association as a completed import.",
+          "outcome": "A partial transfer is not reported as a successful import."
+        }
+      ],
+      "postconditions": {
+        "intended_success": [
+          "The imported metadata and dataset reference are linked to a specific mission record.",
+          "The accepted interface schema and version are recorded."
+        ],
+        "minimum_guarantees": [
+          "No dataset accuracy, sensor calibration or flight behaviour is validated by this use case.",
+          "The proposed flow does not control EXT-HW or EXT-FLIGHT."
+        ]
+      },
+      "analytical_dependencies": [
+        "UC-REGISTER supplies the record to which the import is attached.",
+        "Q-INTERFACE and SG-MAINT motivate interface documentation; the source fixture represents those links at the softgoal level.",
+        "UC-MAP and UC-INSP may subsequently reference the recorded dataset."
+      ],
+      "scenario_links": [
+        {
+          "id": "S1",
+          "role": "Treats payload hardware and transport as external data/service dependencies."
+        },
+        {
+          "id": "S2",
+          "role": "Shared data-import capability of P-MAP and P-INSP."
+        },
+        {
+          "id": "S3",
+          "role": "Does not introduce the deferred P-CLOUD edition or a new analysis service."
+        }
+      ],
+      "label": "Import imagery and source metadata",
+      "epistemic_status": {
+        "kind": "constructed_analytical_design",
+        "observed_requirement": false,
+        "stakeholder_validated": false,
+        "implemented_or_executed_flow": false,
+        "interpretation": "All triggers, conditions, interaction steps, alternatives and outcomes below are proposed elaborations for the worked example. They are specifications to inspect, not reports of events that occurred."
+      },
+      "links_fixture": {
+        "goals": [
+          "G-TRACE"
+        ],
+        "products": [
+          "P-MAP",
+          "P-INSP"
+        ]
+      },
+      "boundary": "Civil mission-record and reporting software only. EXT-FLIGHT, physical drone/payload engineering, communications infrastructure and EXT-AUTH remain external; X-FLIGHT and excluded P-FLIGHT remain unchanged.",
+      "review_status": "Proposed analytical elaboration; domain review and implementation evaluation outstanding."
+    },
+    {
+      "id": "UC-MAP",
+      "type": "use_case",
+      "actor": {
+        "primary_id": "ST-MAP",
+        "primary_role": "Environmental mapping analyst",
+        "supporting_ids": [],
+        "assignment_basis": "ST-MAP is explicitly linked to UC-MAP in the fixture."
+      },
+      "trigger": "The environmental analyst requests an environmental observation report for a recorded civilian mission.",
+      "preconditions": [
+        "P-MAP is the selected software edition.",
+        "The relevant mission record and dataset reference have been recorded.",
+        "The analyst has the intended record access under UC-ACCESS and supplies the observations to report; automated environmental interpretation is not assumed."
+      ],
+      "main_flow": [
+        {
+          "step": 1,
+          "responsible": "ST-MAP",
+          "action": "Selects the recorded mission and source dataset references."
+        },
+        {
+          "step": 2,
+          "responsible": "CTX-SW",
+          "action": "Opens the environmental report template and observation schema associated with P-MAP."
+        },
+        {
+          "step": 3,
+          "responsible": "ST-MAP",
+          "action": "Supplies the environmental observations and any stated uncertainty or limitations."
+        },
+        {
+          "step": 4,
+          "responsible": "CTX-SW",
+          "action": "Assembles a draft report with references to its mission record and input dataset."
+        },
+        {
+          "step": 5,
+          "responsible": "ST-MAP",
+          "action": "Reviews the draft and either confirms it within the proposed flow or requests correction."
+        },
+        {
+          "step": 6,
+          "responsible": "CTX-SW",
+          "action": "Records the confirmed report and its provenance links and returns it to the analyst subject to the intended access decision."
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "A1",
+          "at_step": 1,
+          "condition": "The analyst lacks recorded authorization.",
+          "response": "Apply the denial specified by UC-ACCESS and Q-ACCESS.",
+          "outcome": "No protected record or report content is returned under the intended specification."
+        },
+        {
+          "id": "A2",
+          "at_step": 4,
+          "condition": "A required mission/dataset reference is missing or the analyst identifies unresolved content.",
+          "response": "Keep the report as an incomplete draft and request correction.",
+          "outcome": "No completed report is claimed."
+        },
+        {
+          "id": "A3",
+          "at_step": 3,
+          "condition": "The requested report depends on a new cloud-analysis product or an unsupported capability.",
+          "response": "Record the additional request for scope review; preserve the deferred status of P-CLOUD instead of silently adding it.",
+          "outcome": "The current report remains within P-MAP scope or awaits resolution."
+        }
+      ],
+      "postconditions": {
+        "intended_success": [
+          "An environmental report is associated with its mission and source data.",
+          "Its edition-specific template and analyst-supplied observations are identifiable."
+        ],
+        "minimum_guarantees": [
+          "The flow does not establish accuracy of environmental findings or perform an evaluated AI interpretation.",
+          "The report is not a flight plan, flight command or operational authorization."
+        ]
+      },
+      "analytical_dependencies": [
+        "UC-REGISTER and UC-IMPORT provide mission/data references.",
+        "UC-ACCESS governs the intended record-access decision.",
+        "The provenance linkage elaborates the shared G-TRACE objective already attached to P-MAP; no new direct fixture link is asserted."
+      ],
+      "scenario_links": [
+        {
+          "id": "S2",
+          "role": "Differentiating use case of P-MAP compared with P-INSP."
+        },
+        {
+          "id": "S3",
+          "role": "Makes the boundary with deferred P-CLOUD explicit."
+        },
+        {
+          "id": "S4",
+          "role": "Supported contrast with the unlinked UC-SOCIAL perturbation."
+        },
+        {
+          "id": "S6",
+          "role": "A well-formed new suggestion still requires provenance and review; this record is not an LLM output evaluation."
+        }
+      ],
+      "label": "Produce environmental report",
+      "epistemic_status": {
+        "kind": "constructed_analytical_design",
+        "observed_requirement": false,
+        "stakeholder_validated": false,
+        "implemented_or_executed_flow": false,
+        "interpretation": "All triggers, conditions, interaction steps, alternatives and outcomes below are proposed elaborations for the worked example. They are specifications to inspect, not reports of events that occurred."
+      },
+      "links_fixture": {
+        "goals": [
+          "G-MAP"
+        ],
+        "products": [
+          "P-MAP"
+        ],
+        "stakeholders": [
+          "ST-MAP"
+        ]
+      },
+      "boundary": "Civil mission-record and reporting software only. EXT-FLIGHT, physical drone/payload engineering, communications infrastructure and EXT-AUTH remain external; X-FLIGHT and excluded P-FLIGHT remain unchanged.",
+      "review_status": "Proposed analytical elaboration; domain review and implementation evaluation outstanding."
+    },
+    {
+      "id": "UC-INSP",
+      "type": "use_case",
+      "actor": {
+        "primary_id": "ST-INSP",
+        "primary_role": "Infrastructure inspection analyst",
+        "supporting_ids": [],
+        "assignment_basis": "ST-INSP is explicitly linked to UC-INSP in the fixture."
+      },
+      "trigger": "The inspection analyst requests a report describing civilian infrastructure observations associated with a recorded mission.",
+      "preconditions": [
+        "P-INSP is the selected software edition.",
+        "Mission and dataset references are available from the record/import activities.",
+        "The analyst has the intended access and supplies observations; the flow assumes no autonomous defect diagnosis or certified safety conclusion."
+      ],
+      "main_flow": [
+        {
+          "step": 1,
+          "responsible": "ST-INSP",
+          "action": "Selects the mission and input dataset references relevant to the inspection report."
+        },
+        {
+          "step": 2,
+          "responsible": "CTX-SW",
+          "action": "Opens the inspection report template and observation schema associated with P-INSP."
+        },
+        {
+          "step": 3,
+          "responsible": "ST-INSP",
+          "action": "Enters observations and their source references, explicitly retaining any limitations stated by the analyst."
+        },
+        {
+          "step": 4,
+          "responsible": "CTX-SW",
+          "action": "Assembles the report draft and its mission/dataset provenance links."
+        },
+        {
+          "step": 5,
+          "responsible": "ST-INSP",
+          "action": "Reviews and confirms or corrects the draft under the proposed workflow."
+        },
+        {
+          "step": 6,
+          "responsible": "CTX-SW",
+          "action": "Records and returns the confirmed inspection report subject to the intended access decision."
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "A1",
+          "at_step": 1,
+          "condition": "Recorded authorization is absent.",
+          "response": "Apply UC-ACCESS and the Q-ACCESS denial requirement.",
+          "outcome": "No protected record/report content is returned under the intended specification."
+        },
+        {
+          "id": "A2",
+          "at_step": 4,
+          "condition": "Source references are incomplete or observations remain unresolved.",
+          "response": "Keep an explicitly incomplete draft and request clarification.",
+          "outcome": "The workflow does not present the report as completed."
+        },
+        {
+          "id": "A3",
+          "at_step": 3,
+          "condition": "The analyst requests maintenance booking rather than inspection reporting.",
+          "response": "Record the request against the separately deferred D-MAINT capability; do not add scheduling functionality to P-INSP.",
+          "outcome": "Inspection reporting remains in scope; the new capability remains deferred."
+        }
+      ],
+      "postconditions": {
+        "intended_success": [
+          "An inspection report is associated with its mission record and dataset references.",
+          "The report contains analyst-supplied observations using the P-INSP schema."
+        ],
+        "minimum_guarantees": [
+          "The flow does not certify an asset as safe or validate defect-detection accuracy.",
+          "No maintenance service, flight-control capability or physical-system modification is implied."
+        ]
+      },
+      "analytical_dependencies": [
+        "UC-REGISTER and UC-IMPORT provide source references.",
+        "UC-ACCESS governs the intended record-access decision.",
+        "The shared provenance objective G-TRACE is attached to P-INSP in the fixture; this elaboration does not add a new direct use-case edge."
+      ],
+      "scenario_links": [
+        {
+          "id": "S2",
+          "role": "Differentiating use case of P-INSP while the common reporting infrastructure remains shared."
+        },
+        {
+          "id": "S4",
+          "role": "Illustrates a justified functional capability distinct from an unlinked proposal."
+        }
+      ],
+      "label": "Produce inspection report",
+      "epistemic_status": {
+        "kind": "constructed_analytical_design",
+        "observed_requirement": false,
+        "stakeholder_validated": false,
+        "implemented_or_executed_flow": false,
+        "interpretation": "All triggers, conditions, interaction steps, alternatives and outcomes below are proposed elaborations for the worked example. They are specifications to inspect, not reports of events that occurred."
+      },
+      "links_fixture": {
+        "goals": [
+          "G-INSP"
+        ],
+        "products": [
+          "P-INSP"
+        ],
+        "stakeholders": [
+          "ST-INSP"
+        ]
+      },
+      "boundary": "Civil mission-record and reporting software only. EXT-FLIGHT, physical drone/payload engineering, communications infrastructure and EXT-AUTH remain external; X-FLIGHT and excluded P-FLIGHT remain unchanged.",
+      "review_status": "Proposed analytical elaboration; domain review and implementation evaluation outstanding."
+    },
+    {
+      "id": "UC-ACCESS",
+      "type": "use_case",
+      "actor": {
+        "primary_id": "ST-ADM",
+        "primary_role": "Records administrator",
+        "supporting_ids": [
+          "ST-OP",
+          "ST-MAP",
+          "ST-INSP"
+        ],
+        "assignment_basis": "ST-ADM is the explicit fixture stakeholder. The other existing stakeholder roles are constructed examples of record requesters, not new observed participants."
+      },
+      "trigger": "The administrator records or changes a record-access authorization, or a requester asks to access a protected mission record or report.",
+      "preconditions": [
+        "The selected edition is P-MAP or P-INSP and a protected record/report is identifiable.",
+        "The administrator has an established administrative role under an external organizational decision; who grants this role and how identity is established are unresolved design assumptions.",
+        "The flow can inspect a recorded authorization decision for a requester and record. It does not assume that every requester is authorized."
+      ],
+      "main_flow": [
+        {
+          "step": 1,
+          "responsible": "ST-ADM",
+          "action": "Selects a mission record/report and identifies the requester or role for which access is to be recorded."
+        },
+        {
+          "step": 2,
+          "responsible": "ST-ADM",
+          "action": "Supplies and confirms the intended authorization decision. Its organizational legitimacy remains an explicit assumption of the example."
+        },
+        {
+          "step": 3,
+          "responsible": "CTX-SW",
+          "action": "Retains the recorded decision for the specified requester/role and record."
+        },
+        {
+          "step": 4,
+          "responsible": "Existing requester role",
+          "action": "Submits a subsequent request for that protected record/report."
+        },
+        {
+          "step": 5,
+          "responsible": "CTX-SW",
+          "action": "Checks whether the recorded authorization covers the requester and requested record."
+        },
+        {
+          "step": 6,
+          "responsible": "CTX-SW",
+          "action": "Returns the requested protected content only on the authorized branch. The absent-authorization branch follows A1."
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "A1",
+          "at_step": 5,
+          "condition": "No recorded authorization covers the requester and record, or the available identity/decision is insufficient to establish authorization.",
+          "response": "Deny the request as specified by Q-ACCESS.",
+          "outcome": "No protected content is disclosed under the intended specification."
+        },
+        {
+          "id": "A2",
+          "at_step": 2,
+          "condition": "The administrative decision is incomplete, contested or not confirmed.",
+          "response": "Do not create a permission from the incomplete proposal; retain the unresolved decision for review.",
+          "outcome": "No new grant is inferred."
+        },
+        {
+          "id": "A3",
+          "at_step": 4,
+          "condition": "Authorization already exists and no administrative change is requested.",
+          "response": "Start with the access-check branch at step 5.",
+          "outcome": "The existing decision is used without requiring a new grant."
+        },
+        {
+          "id": "A4",
+          "at_step": 2,
+          "condition": "An administrator confirms removal of a previously recorded authorization.",
+          "response": "Update the recorded authorization before subsequent requests are assessed.",
+          "outcome": "Subsequent requests are assessed against the revised record; the implementation mechanism is unspecified."
+        }
+      ],
+      "postconditions": {
+        "intended_success": [
+          "An administrative decision is represented, or an access request is evaluated using a recorded decision.",
+          "Only the authorized branch returns protected content under this proposed specification."
+        ],
+        "minimum_guarantees": [
+          "Absence of recorded authorization invokes the denial requirement.",
+          "The record does not prove secure identity handling, correct implementation, comprehensive policy coverage or resistance to real attacks."
+        ]
+      },
+      "analytical_dependencies": [
+        "Q-ACCESS states the denial requirement.",
+        "The fixture links M-DISCLOSE to UC-ACCESS and Q-ACCESS as proposed mitigations.",
+        "G-ACCESS is the explicit use-case goal; SG-PRIV is the concern threatened by M-DISCLOSE."
+      ],
+      "scenario_links": [
+        {
+          "id": "S2",
+          "role": "Common capability of P-MAP and P-INSP."
+        },
+        {
+          "id": "S5",
+          "role": "Proposed mitigation that becomes inspectable when the removed mitigation link is restored."
+        }
+      ],
+      "label": "Manage and check report-access authorization",
+      "epistemic_status": {
+        "kind": "constructed_analytical_design",
+        "observed_requirement": false,
+        "stakeholder_validated": false,
+        "implemented_or_executed_flow": false,
+        "interpretation": "All triggers, conditions, interaction steps, alternatives and outcomes below are proposed elaborations for the worked example. They are specifications to inspect, not reports of events that occurred."
+      },
+      "links_fixture": {
+        "goals": [
+          "G-ACCESS"
+        ],
+        "products": [
+          "P-MAP",
+          "P-INSP"
+        ],
+        "stakeholders": [
+          "ST-ADM"
+        ]
+      },
+      "boundary": "Civil mission-record and reporting software only. EXT-FLIGHT, physical drone/payload engineering, communications infrastructure and EXT-AUTH remain external; X-FLIGHT and excluded P-FLIGHT remain unchanged.",
+      "review_status": "Proposed analytical elaboration; domain review and implementation evaluation outstanding."
+    },
+    {
+      "id": "M-DISCLOSE",
+      "type": "misuse_case",
+      "actor": {
+        "primary_id": null,
+        "primary_role": "Unauthorized requester",
+        "supporting_ids": [],
+        "assignment_basis": "A constructed threat role, not a named individual or an additional observed stakeholder. The fixture itself labels the requester as unauthorized."
+      },
+      "trigger": "A requester without recorded authorization asks for protected civilian mission records or reports.",
+      "preconditions": [
+        "Protected mission/report content is held or referenced by P-MAP or P-INSP.",
+        "The requester lacks authorization for the requested content.",
+        "The undesired success path below is conditional on the intended authorization control being absent, omitted or incorrectly applied. No such implemented weakness has been observed."
+      ],
+      "main_flow": [
+        {
+          "step": 1,
+          "responsible": "Unauthorized requester",
+          "action": "Requests protected mission/report content."
+        },
+        {
+          "step": 2,
+          "responsible": "CTX-SW under a hypothetical control failure",
+          "action": "Fails to apply the intended record-access decision. This is a stipulated failure condition, not an observed execution or an attack procedure."
+        },
+        {
+          "step": 3,
+          "responsible": "CTX-SW under that condition",
+          "action": "Returns protected content despite the lack of recorded authorization."
+        },
+        {
+          "step": 4,
+          "responsible": "Unauthorized requester",
+          "action": "Receives the content, violating the confidentiality concern represented by SG-PRIV."
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "A1",
+          "at_step": 2,
+          "condition": "The proposed UC-ACCESS check and Q-ACCESS denial requirement are correctly applied.",
+          "response": "Deny the unauthorized request.",
+          "outcome": "The undesired disclosure path is interrupted under the specification; this is not evidence of a tested implementation."
+        },
+        {
+          "id": "A2",
+          "at_step": 1,
+          "condition": "The protected record does not exist or cannot be retrieved.",
+          "response": "No protected record content is returned.",
+          "outcome": "The specified disclosure does not occur through this request; other confidentiality properties remain unevaluated."
+        },
+        {
+          "id": "A3",
+          "at_step": 2,
+          "condition": "Identity or authorization information is ambiguous.",
+          "response": "Treat authorization as unestablished and follow the denial requirement pending review.",
+          "outcome": "No permission is inferred from incomplete information."
+        }
+      ],
+      "postconditions": {
+        "undesired_success": [
+          "The unauthorized requester obtains protected content under the stipulated failure condition.",
+          "SG-PRIV is not satisfied for that access event in the hypothetical scenario."
+        ],
+        "mitigated_outcome": [
+          "UC-ACCESS together with Q-ACCESS specifies an intended way to prevent the represented disclosure path.",
+          "A mitigation link establishes a required response in Scope; it does not demonstrate that disclosure is prevented in software."
+        ]
+      },
+      "analytical_dependencies": [
+        "The existing fixture links to SG-PRIV, UC-ACCESS and Q-ACCESS are preserved exactly.",
+        "P-MAP and P-INSP are the affected editions through their shared UC-ACCESS capability; this is an explicit interpretation of existing product links.",
+        "No exploit technique, real vulnerability, threat likelihood, severity score or measured mitigation effectiveness is introduced."
+      ],
+      "scenario_links": [
+        {
+          "id": "S5",
+          "role": "The removed mitigation links produce R6; their restoration makes the intended response explicit."
+        },
+        {
+          "id": "S6",
+          "role": "Shows why a well-formed risk/mitigation link must still receive semantic review; no actual LLM generation is claimed."
+        }
+      ],
+      "label": "An unauthorized requester obtains mission records",
+      "epistemic_status": {
+        "kind": "constructed_analytical_design",
+        "observed_requirement": false,
+        "stakeholder_validated": false,
+        "implemented_or_executed_flow": false,
+        "interpretation": "All triggers, conditions, interaction steps, alternatives and outcomes below are proposed elaborations for the worked example. They are specifications to inspect, not reports of events that occurred."
+      },
+      "links_fixture": {
+        "concerns": [
+          "SG-PRIV"
+        ],
+        "mitigations": [
+          "UC-ACCESS",
+          "Q-ACCESS"
+        ]
+      },
+      "boundary": "Civil mission-record and reporting software only. EXT-FLIGHT, physical drone/payload engineering, communications infrastructure and EXT-AUTH remain external; X-FLIGHT and excluded P-FLIGHT remain unchanged.",
+      "review_status": "Proposed analytical elaboration; domain review and implementation evaluation outstanding."
+    }
+  ]
+}

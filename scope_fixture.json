@@ -1,0 +1,456 @@
+{
+  "provenance": {
+    "status": "Author-constructed civil adaptation for a worked example, not observed stakeholder data",
+    "inspiration": "Provided AIGLE image and AMEIDA pedagogical guide: configurable system family and modular payload/communication interfaces",
+    "unit_of_analysis": "A proposed software product family for managing civilian drone mission records and reports",
+    "boundary": "Includes mission metadata, input-data adapters, report production and record access; excludes physical drone design, flight control, airspace authorization and communications infrastructure"
+  },
+  "stakeholders": [
+    {
+      "id": "ST-OP",
+      "label": "Civil mission operator"
+    },
+    {
+      "id": "ST-MAP",
+      "label": "Environmental mapping analyst"
+    },
+    {
+      "id": "ST-INSP",
+      "label": "Infrastructure inspection analyst"
+    },
+    {
+      "id": "ST-ADM",
+      "label": "Records administrator"
+    }
+  ],
+  "needs": [
+    {
+      "id": "N-TRACE",
+      "label": "Retain mission and source-data provenance",
+      "stakeholders": [
+        "ST-OP"
+      ]
+    },
+    {
+      "id": "N-MAP",
+      "label": "Produce an environmental mapping report",
+      "stakeholders": [
+        "ST-MAP"
+      ]
+    },
+    {
+      "id": "N-INSP",
+      "label": "Produce an infrastructure inspection report",
+      "stakeholders": [
+        "ST-INSP"
+      ]
+    },
+    {
+      "id": "N-ACCESS",
+      "label": "Control access to mission records",
+      "stakeholders": [
+        "ST-ADM"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "G-TRACE",
+      "label": "Link each report to its recorded mission and input dataset"
+    },
+    {
+      "id": "G-MAP",
+      "label": "Support environmental observation reporting"
+    },
+    {
+      "id": "G-INSP",
+      "label": "Support infrastructure observation reporting"
+    },
+    {
+      "id": "G-ACCESS",
+      "label": "Restrict mission-record access to authorized roles"
+    }
+  ],
+  "products": [
+    {
+      "id": "P-MAP",
+      "label": "Environmental reporting software edition",
+      "needs": [
+        "N-MAP",
+        "N-TRACE",
+        "N-ACCESS"
+      ],
+      "goals": [
+        "G-MAP",
+        "G-TRACE",
+        "G-ACCESS"
+      ],
+      "use_cases": [
+        "UC-REGISTER",
+        "UC-IMPORT",
+        "UC-MAP",
+        "UC-ACCESS"
+      ],
+      "common_capabilities": [
+        "mission metadata",
+        "data import",
+        "access control"
+      ],
+      "differentiator": "environmental report template and observation schema"
+    },
+    {
+      "id": "P-INSP",
+      "label": "Inspection reporting software edition",
+      "needs": [
+        "N-INSP",
+        "N-TRACE",
+        "N-ACCESS"
+      ],
+      "goals": [
+        "G-INSP",
+        "G-TRACE",
+        "G-ACCESS"
+      ],
+      "use_cases": [
+        "UC-REGISTER",
+        "UC-IMPORT",
+        "UC-INSP",
+        "UC-ACCESS"
+      ],
+      "common_capabilities": [
+        "mission metadata",
+        "data import",
+        "access control"
+      ],
+      "differentiator": "inspection report template and observation schema"
+    }
+  ],
+  "softgoals": [
+    {
+      "id": "SG-PRIV",
+      "label": "Protect mission-record confidentiality",
+      "misuse_cases": [
+        "M-DISCLOSE"
+      ],
+      "constraints": [
+        "Q-ACCESS"
+      ]
+    },
+    {
+      "id": "SG-MAINT",
+      "label": "Keep data-source adaptation manageable",
+      "constraints": [
+        "Q-INTERFACE"
+      ]
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-REGISTER",
+      "label": "Register mission metadata",
+      "goals": [
+        "G-TRACE"
+      ],
+      "needs": [
+        "N-TRACE"
+      ],
+      "products": [
+        "P-MAP",
+        "P-INSP"
+      ],
+      "stakeholders": [
+        "ST-OP"
+      ]
+    },
+    {
+      "id": "UC-IMPORT",
+      "label": "Import imagery and source metadata",
+      "goals": [
+        "G-TRACE"
+      ],
+      "products": [
+        "P-MAP",
+        "P-INSP"
+      ]
+    },
+    {
+      "id": "UC-MAP",
+      "label": "Produce environmental report",
+      "goals": [
+        "G-MAP"
+      ],
+      "products": [
+        "P-MAP"
+      ],
+      "stakeholders": [
+        "ST-MAP"
+      ]
+    },
+    {
+      "id": "UC-INSP",
+      "label": "Produce inspection report",
+      "goals": [
+        "G-INSP"
+      ],
+      "products": [
+        "P-INSP"
+      ],
+      "stakeholders": [
+        "ST-INSP"
+      ]
+    },
+    {
+      "id": "UC-ACCESS",
+      "label": "Manage and check report-access authorization",
+      "goals": [
+        "G-ACCESS"
+      ],
+      "products": [
+        "P-MAP",
+        "P-INSP"
+      ],
+      "stakeholders": [
+        "ST-ADM"
+      ]
+    }
+  ],
+  "misuse_cases": [
+    {
+      "id": "M-DISCLOSE",
+      "label": "An unauthorized requester obtains mission records",
+      "concerns": [
+        "SG-PRIV"
+      ],
+      "mitigations": [
+        "UC-ACCESS",
+        "Q-ACCESS"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "Q-ACCESS",
+      "label": "Deny record access when the requester has no recorded authorization",
+      "goals": [
+        "G-ACCESS"
+      ]
+    },
+    {
+      "id": "Q-INTERFACE",
+      "label": "Record the schema and version of each accepted data-input interface"
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "X-FLIGHT",
+      "label": "Flight-control software",
+      "capability": "flight-control",
+      "rationale": "The proposed products manage mission records and reports; flight control is assigned to an external system.",
+      "motivation_required": true,
+      "motivations": [
+        "G-TRACE",
+        "P-MAP",
+        "P-INSP"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "mission report",
+      "concept": "REPORT"
+    },
+    {
+      "term": "input dataset",
+      "concept": "RAW-IMAGERY"
+    },
+    {
+      "term": "product edition",
+      "concept": "SOFTWARE-CONFIGURATION"
+    }
+  ],
+  "scope_artifact_mapping": {
+    "context_diagram": [
+      "context_model",
+      "stakeholders",
+      "needs",
+      "exclusions",
+      "deferred_capabilities"
+    ],
+    "product_catalogue": [
+      "products",
+      "excluded_products",
+      "deferred_products",
+      "portfolio_decisions"
+    ],
+    "goal_and_softgoal_model": [
+      "goals",
+      "softgoals",
+      "goal_rationale"
+    ],
+    "use_case_model": [
+      "use_cases"
+    ],
+    "misuse_case_model": [
+      "misuse_cases"
+    ]
+  },
+  "context_model": {
+    "subject": {
+      "id": "CTX-SW",
+      "label": "Civil mission-record and reporting software family"
+    },
+    "external_systems": [
+      {
+        "id": "EXT-HW",
+        "label": "Drone platform and physical payload"
+      },
+      {
+        "id": "EXT-FLIGHT",
+        "label": "External flight-control system"
+      },
+      {
+        "id": "EXT-NET",
+        "label": "Communications infrastructure"
+      },
+      {
+        "id": "EXT-AUTH",
+        "label": "Operational authorization process"
+      }
+    ],
+    "interactions": [
+      {
+        "from": "ST-OP",
+        "to": "CTX-SW",
+        "exchange": "mission metadata and imported dataset references"
+      },
+      {
+        "from": "CTX-SW",
+        "to": "ST-MAP",
+        "exchange": "environmental observation report"
+      },
+      {
+        "from": "CTX-SW",
+        "to": "ST-INSP",
+        "exchange": "inspection observation report"
+      },
+      {
+        "from": "ST-ADM",
+        "to": "CTX-SW",
+        "exchange": "record-access authorization"
+      },
+      {
+        "from": "EXT-HW",
+        "to": "CTX-SW",
+        "exchange": "source imagery and sensor metadata through a data-input interface"
+      },
+      {
+        "from": "EXT-NET",
+        "to": "CTX-SW",
+        "exchange": "transport service for data exchange"
+      },
+      {
+        "from": "EXT-AUTH",
+        "to": "ST-OP",
+        "exchange": "external operational approval; no approval service implemented by the family"
+      }
+    ],
+    "in_scope_use_cases": [
+      "UC-REGISTER",
+      "UC-IMPORT",
+      "UC-MAP",
+      "UC-INSP",
+      "UC-ACCESS"
+    ],
+    "boundary_rationale": "The example concerns software for civil mission records and reports; flight behavior and physical-system engineering are external responsibilities."
+  },
+  "goal_rationale": [
+    {
+      "need": "N-TRACE",
+      "goal": "G-TRACE",
+      "related_softgoals": [
+        "SG-MAINT"
+      ]
+    },
+    {
+      "need": "N-MAP",
+      "goal": "G-MAP",
+      "related_softgoals": [
+        "SG-MAINT"
+      ]
+    },
+    {
+      "need": "N-INSP",
+      "goal": "G-INSP",
+      "related_softgoals": [
+        "SG-MAINT"
+      ]
+    },
+    {
+      "need": "N-ACCESS",
+      "goal": "G-ACCESS",
+      "related_softgoals": [
+        "SG-PRIV"
+      ]
+    }
+  ],
+  "deferred_capabilities": [
+    {
+      "id": "D-MAINT",
+      "label": "Maintenance booking",
+      "capability": "maintenance-booking",
+      "status": "deferred",
+      "rationale": "No need or goal in the constructed initial portfolio requests maintenance scheduling; this proposal is deferred pending stakeholder evidence.",
+      "current_scope": "not included pending source-backed need; not a permanent prohibition"
+    }
+  ],
+  "excluded_products": [
+    {
+      "id": "P-FLIGHT",
+      "label": "Flight-control software suite",
+      "status": "excluded",
+      "exclusion": "X-FLIGHT",
+      "capability": "flight-control",
+      "rationale": "Its defining responsibility belongs to the external flight-control system under the declared mission-record and reporting boundary. No technical design is proposed."
+    }
+  ],
+  "deferred_products": [
+    {
+      "id": "P-CLOUD",
+      "label": "Cloud-analysis software edition",
+      "status": "deferred",
+      "rationale": "No source-backed stakeholder need or goal/use-case rationale is provided in the constructed instance."
+    }
+  ],
+  "portfolio_decisions": [
+    {
+      "product": "P-MAP",
+      "status": "in_scope",
+      "rationale_ids": [
+        "N-MAP",
+        "G-MAP",
+        "UC-MAP"
+      ]
+    },
+    {
+      "product": "P-INSP",
+      "status": "in_scope",
+      "rationale_ids": [
+        "N-INSP",
+        "G-INSP",
+        "UC-INSP"
+      ]
+    },
+    {
+      "product": "P-FLIGHT",
+      "status": "excluded",
+      "rationale_ids": [
+        "X-FLIGHT"
+      ]
+    },
+    {
+      "product": "P-CLOUD",
+      "status": "deferred",
+      "rationale_ids": []
+    }
+  ]
+}

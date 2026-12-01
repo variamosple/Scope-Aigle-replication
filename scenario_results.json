@@ -1,0 +1,186 @@
+{
+  "status": "Analyst-authored demonstration decisions; not observations of actual stakeholders",
+  "rating_rubric": [
+    "absence_of_support",
+    "partial",
+    "explicit_traceable_support"
+  ],
+  "priority_policy": "No numerical benefit, costs, priorities or acceptance thresholds are asserted",
+  "decision_authority": "Illustrative analyst; actual domain-owner approval outstanding",
+  "portfolio_decisions": [
+    {
+      "product": "P-MAP",
+      "status": "in_scope",
+      "rationale_ids": [
+        "N-MAP",
+        "G-MAP",
+        "UC-MAP"
+      ]
+    },
+    {
+      "product": "P-INSP",
+      "status": "in_scope",
+      "rationale_ids": [
+        "N-INSP",
+        "G-INSP",
+        "UC-INSP"
+      ]
+    },
+    {
+      "product": "P-FLIGHT",
+      "status": "excluded",
+      "rationale_ids": [
+        "X-FLIGHT"
+      ]
+    },
+    {
+      "product": "P-CLOUD",
+      "status": "deferred",
+      "rationale_ids": []
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "question": "Does UC-FLIGHT belong to the software family?",
+      "input_ids": [
+        "UC-FLIGHT",
+        "P-FLIGHT",
+        "X-FLIGHT",
+        "P-MAP"
+      ],
+      "before_findings": [
+        {
+          "rule": "B1",
+          "id": "UC-FLIGHT",
+          "issue": "Proposed in-scope capability conflicts with explicit exclusion X-FLIGHT"
+        }
+      ],
+      "decision": "excluded",
+      "decision_target": [
+        "UC-FLIGHT",
+        "P-FLIGHT"
+      ],
+      "rationale": "X-FLIGHT assigns flight control to the external system; the demo software family manages records and reports.",
+      "revision": "Remove the proposed UC-FLIGHT from in-scope capabilities; retain P-FLIGHT as an excluded product and X-FLIGHT with its rationale.",
+      "after_findings": [],
+      "support": "explicit structural and authored rationale support",
+      "support_level": "explicit_traceable_support",
+      "rating_scope": "Author rating within a constructed analytical example; not an independent stakeholder assessment"
+    },
+    {
+      "id": "S2",
+      "question": "Which distinct software editions does the portfolio represent?",
+      "input_ids": [
+        "P-MAP",
+        "P-INSP",
+        "N-MAP",
+        "N-INSP",
+        "G-MAP",
+        "G-INSP"
+      ],
+      "before_findings": [],
+      "decision": "in_scope",
+      "decision_target": [
+        "P-MAP",
+        "P-INSP"
+      ],
+      "rationale": "The editions share metadata, import, and access functions, while report templates and observation schemas vary with the recorded analyst needs.",
+      "revision": "Retain both entries in the constructed portfolio; no cost or priority ranking is inferred.",
+      "after_findings": [],
+      "support": "explicit traceable comparison; economic optimality unevaluated",
+      "support_level": "explicit_traceable_support",
+      "rating_scope": "Author rating within a constructed analytical example; not an independent stakeholder assessment"
+    },
+    {
+      "id": "S3",
+      "question": "Is the proposed cloud-analysis edition justified?",
+      "input_ids": [
+        "P-CLOUD"
+      ],
+      "before_findings": [
+        {
+          "rule": "R2",
+          "id": "P-CLOUD",
+          "issue": "Missing need and/or goal or use-case justification"
+        }
+      ],
+      "decision": "deferred",
+      "decision_target": "P-CLOUD",
+      "rationale": "No supplied need and no goal or use-case rationale justify this additional edition.",
+      "revision": "Keep P-CLOUD in the decision log, outside the current catalogue, pending source-backed need and rationale.",
+      "after_findings": [],
+      "support": "explicit R2 finding; utility and feasibility unknown",
+      "support_level": "explicit_traceable_support",
+      "rating_scope": "Author rating within a constructed analytical example; not an independent stakeholder assessment"
+    },
+    {
+      "id": "S4",
+      "question": "Is UC-SOCIAL supported by the current scope?",
+      "input_ids": [
+        "UC-SOCIAL"
+      ],
+      "before_findings": [
+        {
+          "rule": "R5",
+          "id": "UC-SOCIAL",
+          "issue": "No goal, expectation, or product-need rationale"
+        }
+      ],
+      "decision": "deferred",
+      "decision_target": "UC-SOCIAL",
+      "rationale": "The proposal has no goal, expectation or product-need link.",
+      "revision": "Remove UC-SOCIAL from the accepted illustrative model and retain the unresolved proposal in the decision log.",
+      "after_findings": [],
+      "support": "explicit R5 finding; missing links are a review trigger, not proof of uselessness",
+      "support_level": "explicit_traceable_support",
+      "rating_scope": "Author rating within a constructed analytical example; not an independent stakeholder assessment"
+    },
+    {
+      "id": "S5",
+      "question": "Does M-DISCLOSE have an explicit scope-level mitigation?",
+      "input_ids": [
+        "M-DISCLOSE",
+        "SG-PRIV",
+        "UC-ACCESS",
+        "Q-ACCESS"
+      ],
+      "before_findings": [
+        {
+          "rule": "R6",
+          "id": "M-DISCLOSE",
+          "issue": "Missing quality/security concern or mitigation/derived requirement"
+        }
+      ],
+      "decision": "in_scope",
+      "decision_target": [
+        "UC-ACCESS",
+        "Q-ACCESS"
+      ],
+      "rationale": "Confidentiality is represented by SG-PRIV; the Scope model records an authorization capability and derived denial requirement.",
+      "revision": "Restore links from M-DISCLOSE to UC-ACCESS and Q-ACCESS.",
+      "after_findings": [],
+      "support": "explicit R6 finding and repair; implemented security effectiveness unevaluated",
+      "support_level": "explicit_traceable_support",
+      "rating_scope": "Author rating within a constructed analytical example; not an independent stakeholder assessment"
+    },
+    {
+      "id": "S6",
+      "question": "May a structurally linked but unsupported suggestion be accepted?",
+      "input_ids": [
+        "P-UNVERIFIED",
+        "N-MAP",
+        "G-MAP"
+      ],
+      "before_findings": [],
+      "decision": "deferred",
+      "decision_target": "P-UNVERIFIED",
+      "rationale": "The links are structurally complete, but no source supports the proposed cloud edition and no stakeholder has approved it.",
+      "revision": "Withhold acceptance and retain the candidate as pending; do not infer semantic support from complete links.",
+      "after_findings": [],
+      "support": "partial: review-gate illustration only; no VariaMos LLM run",
+      "support_level": "partial",
+      "rating_scope": "Author rating within a constructed analytical example; not an independent stakeholder assessment"
+    }
+  ]
+}
